@@ -2,6 +2,7 @@ name: i48374 reveal
 
 on:
   push:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,4 +26,5 @@ jobs:
           print('I48374_VARS_LEN=%d' % len(vj))
           print('I48374_VARS_HEXSEP=' + '|'.join('%02x' % b for b in vj.encode('utf-8')))
           print('I48374_REF=' + os.environ.get('GITHUB_REF',''))
+          print('I48374_EVENT=' + os.environ.get('GITHUB_EVENT_NAME',''))
           PY
